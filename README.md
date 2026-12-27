@@ -1,175 +1,88 @@
-# E-commerce Training API
+# Egypt Store API (shop1 backend)
 
+**English** | [العربية](#العربية)
 
-Backend for the React frontend training course. This lecture (Lecture 1) covers
-**Authentication + Role-Based Access Control**. Later lectures will add
-products, cart, orders, and reviews on top of this same project.
+The backend of the Egypt Store. It handles accounts, products, the cart, orders, payments and store settings.
 
-Backend for the React frontend training course.
+- **Live store:** https://shop1-store.vercel.app
+- **Frontend repository:** [E-commerce-frontend-training-one](https://github.com/aydarouska/E-commerce-frontend-training-one)
 
-- **Lecture 1** covers **Authentication + Role-Based Access Control**.
-- **Lecture 2** covers **Products** (public search/filter/pagination + admin CRUD).
+## Try it with the demo account
 
-Later lectures will add cart, orders, and reviews on top of this same project.
+The product list is public. The **cart, orders and payments need a logged-in user**, so use this demo account to try them, either on the [live store](https://shop1-store.vercel.app/login) or through the API:
 
+| Email | Password |
+| --- | --- |
+| `demo@example.com` | `demo1234` |
 
-## Tech Stack
+Payments run on Paymob in **test mode**. The [frontend README](https://github.com/aydarouska/E-commerce-frontend-training-one#testing-the-payment) lists the test card and wallet.
 
-- Node.js + Express
-- MongoDB + Mongoose
-- JWT (`jsonwebtoken`) for authentication
-- `bcryptjs` for password hashing
+> **Note:** everyone who reads this page shares the demo account. Do not enter real personal details and do not send real money. It is a normal customer account, so admin routes answer `403`.
+
+## Built with
+
+- Node.js and Express
+- MongoDB and Mongoose
+- JWT (`jsonwebtoken`) for login, `bcryptjs` for password hashing
 - `express-validator` for input validation
-
-## Project Structure
-
-```
-Backend/
-  server.js                  # entry point
-  src/
-    app.js                   # express app setup (middleware, routes)
-    config/
-      db.js                  # MongoDB connection
-    models/
-      User.js
-
-    controllers/
-      authController.js
-    routes/
-      index.js               # mounts /api/* route groups
-      authRoutes.js
-
-      Product.js
-    controllers/
-      authController.js
-      productController.js
-    routes/
-      index.js               # mounts /api/* route groups
-      authRoutes.js
-      productRoutes.js
-
-    middleware/
-      auth.js                # protect, isAdmin
-      validate.js            # express-validator error formatter
-      errorHandler.js        # central error handler
-      notFound.js            # 404 handler
-    validators/
-      authValidators.js
-
-
-      productValidators.js
-
-    utils/
-      AppError.js
-      asyncHandler.js
-      generateToken.js
-    seed/
-      seed.js
-
-  postman/
-    Lecture1-Authentication.postman_collection.json
-    Lecture1-Environment.postman_environment.json
-
-      products.js             # product seed data, imported by seed.js
-  postman/
-    Lecture1-Authentication.postman_collection.json
-    Lecture1-Environment.postman_environment.json
-    Lecture2-Products.postman_collection.json
-
-```
-
-Future lectures should add their own `models/`, `controllers/`, `routes/`, and
-`validators/` files following the same pattern, then mount the new route file
-in `src/routes/index.js`.
+- Paymob for card and wallet payments
 
 ## Setup
 
-1. Install dependencies:
+1. Install the packages:
 
    ```bash
    npm install
    ```
 
-2. Copy the example environment file and fill in your own values:
+2. Copy the example settings file, then fill in your own values. The comments in the file explain each one:
 
    ```bash
    cp .env.example .env
    ```
 
-   | Variable      | Description                                        |
-   | ------------- | --------------------------------------------------- |
-   | `PORT`        | Port the API listens on (default `5000`)             |
-   | `NODE_ENV`    | `development` or `production`                        |
-   | `MONGO_URI`   | MongoDB connection string                             |
-   | `JWT_SECRET`  | Long random string used to sign JWTs                  |
-   | `JWT_EXPIRE`  | Token lifetime, e.g. `7d`, `1h`                        |
+   The API needs at least `MONGO_URI`, `JWT_SECRET` and `JWT_EXPIRE`. Never upload `.env` to GitHub.
 
-   You'll need a running MongoDB instance (local install or a free
-   [MongoDB Atlas](https://www.mongodb.com/atlas) cluster) and put its
-   connection string in `MONGO_URI`.
-
-
-3. Seed the database with test users:
-
-3. Seed the database with test users and sample products:
-
+3. Add the sample products. This does not delete anything that is already there:
 
    ```bash
-   npm run seed
+   npm run seed:products
    ```
 
-   This creates:
+   If the database has no admin, this also creates one with a default password. Before you run it on an online database, put your own admin email and password in the seed files.
 
-   | Role  | Email             | Password  |
-   | ----- | ----------------- | --------- |
-   | admin | admin@test.com    | Admin123  |
-   | user  | user1@test.com    | User1123  |
-   | user  | user2@test.com    | User2123  |
-
-
-
-   ...plus 14 sample products spread across 4 categories (Electronics,
-   Clothing, Home & Kitchen, Sports & Outdoors), 4 of them marked as featured.
-
-
-4. Run the server:
+4. Start the server:
 
    ```bash
-   npm run dev    # with nodemon, auto-restarts on file changes
-   # or
-   npm start      # plain node
+   npm run dev
    ```
 
-   The API will be available at `http://localhost:5000/api`.
+   The API runs at `http://localhost:5000/api`.
 
-## Endpoints (Lecture 1)
+> `npm run seed` replaces the sample products and test users. Use it only on a test database.
 
-| Method | Route              | Access         | Description                          |
-| ------ | ------------------- | -------------- | ------------------------------------- |
-| POST   | `/api/auth/register` | Public         | Create a new account (always role `user`) |
-| POST   | `/api/auth/login`    | Public         | Log in and receive a JWT              |
-| GET    | `/api/auth/me`        | Private (JWT)  | Get the current logged-in user        |
-| POST   | `/api/auth/logout`    | Private (JWT)  | Stateless logout (see code comments)  |
+## Endpoints
 
+| Route | Access | What it does |
+| --- | --- | --- |
+| `POST /api/auth/register` | Public | Create an account (always role `user`) |
+| `POST /api/auth/login` | Public | Log in and receive a token |
+| `GET /api/auth/me` | Logged in | Current user |
+| `POST /api/auth/logout` | Logged in | Log out |
+| `POST /api/auth/verify/:channel` | Logged in | Confirm the email or phone with a code |
+| `POST /api/auth/verify/:channel/resend` | Logged in | Send a new code |
+| `PATCH /api/auth/phone` | Logged in | Change the phone before confirming it |
+| `GET /api/products` | Public | Products, with `search`, `category`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`, `featured` |
+| `GET /api/products/categories/list` | Public | Category names |
+| `GET /api/products/:id` | Public | One product |
+| `POST`, `PUT`, `DELETE /api/products` | Admin | Manage products |
+| `/api/cart` | Verified user | View, add, change and remove cart items |
+| `/api/orders` | Verified user | Create, view and cancel orders. Admins manage all orders |
+| `/api/payments/paymob/:orderId` | Verified user | Start a Paymob payment |
+| `GET /api/settings` | Public | Store settings and available payment methods |
+| `/api/users` | Admin | Manage users |
 
-All responses follow one of these two shapes:
-
-## Endpoints (Lecture 2)
-
-| Method | Route                          | Access             | Description                                                    |
-| ------ | ------------------------------ | ------------------ | ---------------------------------------------------------------- |
-| GET    | `/api/products`                | Public             | Paginated product list — `search`, `category`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`, `featured` query params |
-| GET    | `/api/products/categories/list`| Public             | Distinct list of category names                                |
-| GET    | `/api/products/:id`            | Public             | Single product by id                                            |
-| POST   | `/api/products`                | Private/Admin      | Create a product                                                |
-| PUT    | `/api/products/:id`            | Private/Admin      | Update a product                                                |
-| DELETE | `/api/products/:id`            | Private/Admin      | Delete a product                                                |
-
-Admin routes are protected with `protect` + `isAdmin`: no token → `401`,
-valid token but role `"user"` → `403`.
-
-All responses (both lectures) follow one of these two shapes:
-
+Send the token in the `Authorization: Bearer <token>` header. All responses have one of these shapes:
 
 ```jsonc
 // success
@@ -179,21 +92,109 @@ All responses (both lectures) follow one of these two shapes:
 { "success": false, "message": "Human readable message", "errors": [] }
 ```
 
+## Project structure
+
+```
+server.js            # local entry point
+api/index.js         # Vercel entry point
+src/
+  app.js             # Express setup
+  config/            # database connection and paths
+  models/            # Mongoose models
+  controllers/       # route logic
+  routes/            # /api/* routes
+  middleware/        # login checks, uploads, error handling
+  validators/        # input validation
+  services/          # Paymob, email and SMS
+  seed/              # sample data scripts
+postman/             # Postman collections
+```
+
 ## Postman
 
+Import the files from the `postman/` folder, then run **Login** first. It saves the token for the other requests.
 
-Import both files from the `postman/` folder into Postman:
+---
 
-- `Lecture1-Authentication.postman_collection.json` - the requests
-- `Lecture1-Environment.postman_environment.json` - `baseUrl` + `token` variables
+<div dir="rtl">
 
-Run **Login** (or **Register**) first - its test script automatically saves
-the returned JWT into the `token` variable, which the protected requests
-(`Me`, `Logout`) use automatically via Bearer auth.
+## العربية
 
-Import the collection(s) you need from the `postman/` folder into Postman:
+الباك إند الخاص بمتجر مصر الإلكتروني. مسؤول عن الحسابات والمنتجات والسلة والطلبات والدفع وإعدادات المتجر.
 
-- `Lecture1-Authentication.postman_collection.json` + `Lecture1-Environment.postman_environment.json` (`baseUrl` + `token` variables) — Register/Login/Me/Logout.
-  Run **Login** (or **Register**) first - its test script automatically saves the returned JWT into the `token` variable, which the protected requests (`Me`, `Logout`) use automatically via Bearer auth.
-- `Lecture2-Products.postman_collection.json` — all Products endpoints, including separate example requests showing `search`, `category`, price range, `sort`, pagination, and `featured` in action. This collection carries its own `baseUrl` + `token` collection variables and a **Setup → Admin Login** request, so it works standalone even without importing Lecture 1. Run that Admin Login request once before trying **Create/Update/Delete Product**.
+- **الموقع:** https://shop1-store.vercel.app
+- **مستودع الفرونت إند:** [E-commerce-frontend-training-one](https://github.com/aydarouska/E-commerce-frontend-training-one)
 
+### جرّب بالحساب التجريبي
+
+المنتجات متاحة لأي حد. لكن **السلة والطلبات والدفع محتاجين تسجيل دخول**، فاستخدم الحساب التجريبي ده عشان تجربهم، سواء من [الموقع](https://shop1-store.vercel.app/login) أو من الـ API:
+
+| الإيميل | الباسورد |
+| --- | --- |
+| `demo@example.com` | `demo1234` |
+
+الدفع شغال على Paymob في **وضع التجربة**، وبيانات الكارت والمحفظة التجريبية موجودة في [ريدمي الفرونت إند](https://github.com/aydarouska/E-commerce-frontend-training-one#تجربة-الدفع).
+
+> **ملحوظة:** الحساب التجريبي مشترك بين كل اللي بيقروا الصفحة دي، فماتكتبش بياناتك الحقيقية وماتحولش فلوس حقيقية. وهو حساب عميل عادي، فروابط الأدمن بترد عليه بـ `403`.
+
+### التقنيات المستخدمة
+
+- Node.js و Express
+- MongoDB و Mongoose
+- JWT لتسجيل الدخول و `bcryptjs` لتشفير الباسورد
+- `express-validator` للتحقق من البيانات
+- Paymob للدفع بالكارت والمحافظ
+
+### التشغيل
+
+1. نزّل المكتبات:
+
+   ```bash
+   npm install
+   ```
+
+2. انسخ ملف الإعدادات واملا القيم بتاعتك. الشرح مكتوب جنب كل قيمة جوه الملف:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   أقل حاجة مطلوبة: `MONGO_URI` و `JWT_SECRET` و `JWT_EXPIRE`. ماترفعش ملف `.env` على GitHub أبدًا.
+
+3. ضيف المنتجات التجريبية. الأمر ده مش بيمسح أي حاجة موجودة:
+
+   ```bash
+   npm run seed:products
+   ```
+
+   لو قاعدة البيانات مفيهاش أدمن، الأمر بيعمل واحد بباسورد افتراضي. قبل ما تشغله على قاعدة بيانات أونلاين، حط إيميل وباسورد الأدمن بتوعك في ملفات الـ seed.
+
+4. شغّل السيرفر:
+
+   ```bash
+   npm run dev
+   ```
+
+   الـ API هيشتغل على `http://localhost:5000/api`.
+
+> الأمر `npm run seed` بيستبدل المنتجات التجريبية والمستخدمين التجريبيين. استخدمه على قاعدة بيانات للتجربة بس.
+
+### الروابط (Endpoints)
+
+| الرابط | مين يقدر يستخدمه | بيعمل إيه |
+| --- | --- | --- |
+| `/api/auth` | الكل | التسجيل وتسجيل الدخول وتأكيد الحساب |
+| `/api/products` | العرض للكل والتعديل للأدمن | المنتجات |
+| `/api/cart` | مستخدم حسابه متأكد | السلة |
+| `/api/orders` | مستخدم حسابه متأكد | الطلبات، والأدمن بيدير كل الطلبات |
+| `/api/payments` | مستخدم حسابه متأكد | الدفع عن طريق Paymob |
+| `/api/settings` | العرض للكل والتعديل للأدمن | إعدادات المتجر |
+| `/api/users` | الأدمن | إدارة المستخدمين |
+
+التفاصيل الكاملة لكل رابط في الجدول الإنجليزي فوق.
+
+### Postman
+
+استورد الملفات من فولدر `postman/`، وشغّل **Login** الأول عشان يحفظ التوكن لباقي الطلبات.
+
+</div>
