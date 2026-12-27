@@ -73,6 +73,7 @@ Payments run on Paymob in **test mode**. The [frontend README](https://github.co
 | `POST /api/auth/verify/:channel/resend` | Logged in | Send a new code |
 | `PATCH /api/auth/phone` | Logged in | Change the phone before confirming it |
 | `PATCH /api/auth/password` | Logged in | Change the password |
+| `PATCH /api/auth/email` | Admin | Change the admin's email |
 | `GET /api/products` | Public | Products, with `search`, `category`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`, `featured` |
 | `GET /api/products/categories/list` | Public | Category names |
 | `GET /api/products/:id` | Public | One product |

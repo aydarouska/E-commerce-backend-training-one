@@ -258,6 +258,21 @@ const changePassword = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { user: publicUser(user), token } });
 });
 
+// @route   PATCH /api/auth/email   body: { email, currentPassword }
+// @access  Private/Admin
+// تم الاضافه: هى داله لتغيير ايميل الادمن وده بيتم عن طريق التاكد من الباسورد الحالى الاول
+const changeEmail = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.user._id).select("+password");
+  if (!(await user.comparePassword(req.body.currentPassword))) {
+    throw new AppError("Current password is incorrect", 400);
+  }
+
+  user.email = req.body.email; // حفظ الايميل الجديد - لازم يستخدمه فى تسجيل الدخول بعد كده
+  await user.save();
+
+  res.status(200).json({ success: true, data: { user: publicUser(user) } });
+});
+
 // @route   POST /api/auth/logout
 // @access  Private
 // JWTs are stateless: the server never stores issued tokens, so it cannot
@@ -274,4 +289,4 @@ const logout = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { register, login, getMe, verifyCode, resendCode, changePhone, changePassword, logout };
+module.exports = { register, login, getMe, verifyCode, resendCode, changePhone, changePassword, changeEmail, logout };

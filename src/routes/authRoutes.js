@@ -7,11 +7,12 @@ const {
   resendCode,
   changePhone,
   changePassword,
+  changeEmail,
   logout,
 } = require("../controllers/authController");
-const { registerValidator, loginValidator, changePhoneValidator, changePasswordValidator } = require("../validators/authValidators");
+const { registerValidator, loginValidator, changePhoneValidator, changePasswordValidator, changeEmailValidator } = require("../validators/authValidators");
 const validate = require("../middleware/validate");
-const { protect } = require("../middleware/auth");
+const { protect, isAdmin } = require("../middleware/auth");
 
 const router = express.Router();
 
@@ -25,5 +26,6 @@ router.post("/verify/:channel", protect, verifyCode); // تأكيد بالكود
 router.post("/verify/:channel/resend", protect, resendCode); // طلب كود جديد
 router.patch("/phone", protect, changePhoneValidator, validate, changePhone); // تعديل رقم الموبايل قبل التأكيد
 router.patch("/password", protect, changePasswordValidator, validate, changePassword); // تم الاضافه: تغيير الباسورد
+router.patch("/email", protect, isAdmin, changeEmailValidator, validate, changeEmail); // تم الاضافه: تغيير ايميل الادمن
 
 module.exports = router;

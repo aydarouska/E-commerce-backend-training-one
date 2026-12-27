@@ -76,15 +76,13 @@ const loginValidator = [
 // تم الاضافه: تعديل رقم الموبايل
 const changePhoneValidator = [phoneRule()];
 
-// تم الاضافه: التحقق من بيانات تغيير الباسورد (نفس شروط الباسورد فى التسجيل)
+// تم الاضافه: التحقق من بيانات تغيير الباسورد (8 حروف او ارقام على الاقل و فيه رقم)
 const changePasswordValidator = [
   body("currentPassword").isString().notEmpty().withMessage("Password is required"),
   body("newPassword")
     .isString()
     .isLength({ min: 8 })
     .withMessage("Password must be at least 8 characters long")
-    .matches(/[A-Za-z]/)
-    .withMessage("Password must contain at least one letter")
     .matches(/\d/)
     .withMessage("Password must contain at least one number"),
   body("confirmPassword")
@@ -92,4 +90,19 @@ const changePasswordValidator = [
     .withMessage("Passwords do not match"),
 ];
 
-module.exports = { registerValidator, loginValidator, changePhoneValidator, changePasswordValidator, normalizeEgyptPhone };
+// تم الاضافه: التحقق من بيانات تغيير ايميل الادمن
+const changeEmailValidator = [
+  body("currentPassword").isString().notEmpty().withMessage("Password is required"),
+  body("email")
+    .isString()
+    .trim()
+    .isEmail()
+    .withMessage("Please provide a valid email address")
+    .normalizeEmail()
+    .custom(async (email) => {
+      if (await User.findOne({ email })) throw new Error("Email is already registered");
+      return true;
+    }),
+];
+
+module.exports = { registerValidator, loginValidator, changePhoneValidator, changePasswordValidator, changeEmailValidator, normalizeEgyptPhone };
