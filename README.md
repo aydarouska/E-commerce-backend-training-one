@@ -49,7 +49,7 @@ Payments run on Paymob in **test mode**. The [frontend README](https://github.co
    npm run seed:products
    ```
 
-   If the database has no admin, this also creates one with a default password. Before you run it on an online database, put your own admin email and password in the seed files.
+   If the database has no admin, this also creates one from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in your `.env` file, so set them first.
 
 4. Start the server:
 
@@ -72,6 +72,7 @@ Payments run on Paymob in **test mode**. The [frontend README](https://github.co
 | `POST /api/auth/verify/:channel` | Logged in | Confirm the email or phone with a code |
 | `POST /api/auth/verify/:channel/resend` | Logged in | Send a new code |
 | `PATCH /api/auth/phone` | Logged in | Change the phone before confirming it |
+| `PATCH /api/auth/password` | Logged in | Change the password |
 | `GET /api/products` | Public | Products, with `search`, `category`, `minPrice`, `maxPrice`, `sort`, `page`, `limit`, `featured` |
 | `GET /api/products/categories/list` | Public | Category names |
 | `GET /api/products/:id` | Public | One product |
@@ -167,7 +168,7 @@ Import the files from the `postman/` folder, then run **Login** first. It saves 
    npm run seed:products
    ```
 
-   لو قاعدة البيانات مفيهاش أدمن، الأمر بيعمل واحد بباسورد افتراضي. قبل ما تشغله على قاعدة بيانات أونلاين، حط إيميل وباسورد الأدمن بتوعك في ملفات الـ seed.
+   لو قاعدة البيانات مفيهاش أدمن، الأمر بيعمل واحد من `ADMIN_EMAIL` و `ADMIN_PASSWORD` اللي في ملف `.env`، فاكتبهم الأول.
 
 4. شغّل السيرفر:
 

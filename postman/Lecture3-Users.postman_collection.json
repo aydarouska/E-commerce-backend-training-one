@@ -18,7 +18,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"Admin123\"\n}",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
               "options": { "raw": { "language": "json" } }
             },
             "url": {
@@ -26,7 +26,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["auth", "login"]
             },
-            "description": "Logs in as the seeded admin account and grabs a JWT you can use for every request in the **Lecture 3 - Users** folder.\n\n**Run this once before touching those requests.** Its Tests tab automatically copies the token from the response into the `{{token}}` collection variable, so every request below sends `Authorization: Bearer {{token}}` for you — nothing to copy/paste.\n\n**Good to know:**\n- The seeded admin is `admin@test.com` / `Admin123` (created by `npm run seed` on the backend).\n- A normal (non-admin) account can log in fine here too, but its token will get a `403 Forbidden` on every request in this collection — see those requests' saved error examples."
+            "description": "Logs in as the seeded admin account and grabs a JWT you can use for every request in the **Lecture 3 - Users** folder.\n\n**Run this once before touching those requests.** Its Tests tab automatically copies the token from the response into the `{{token}}` collection variable, so every request below sends `Authorization: Bearer {{token}}` for you — nothing to copy/paste.\n\n**Good to know:**\n- The seeded admin is the account in the `adminEmail` / `adminPassword` collection variables (created by `npm run seed` on the backend).\n- A normal (non-admin) account can log in fine here too, but its token will get a `403 Forbidden` on every request in this collection — see those requests' saved error examples."
           },
           "event": [
             {
@@ -62,7 +62,7 @@
                 },
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"Admin123\"\n}"
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
                 }
               },
               "status": "OK",
@@ -72,7 +72,7 @@
                 { "key": "Content-Type", "value": "application/json; charset=utf-8" }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"user\": {\n      \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@test.com\",\n      \"role\": \"admin\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGYxYTJiM2M0ZDVlNmY3YThiOWMwZDEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDUzMTIyMDAsImV4cCI6MTcwNTkxNzAwMH0.dGhpc19pc19hX2Zha2Vfc2lnbmF0dXJlX2V4YW1wbGU\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"user\": {\n      \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"role\": \"admin\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGYxYTJiM2M0ZDVlNmY3YThiOWMwZDEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDUzMTIyMDAsImV4cCI6MTcwNTkxNzAwMH0.dGhpc19pc19hX2Zha2Vfc2lnbmF0dXJlX2V4YW1wbGU\"\n  }\n}"
             }
           ]
         }
@@ -118,7 +118,7 @@
                 { "key": "Content-Type", "value": "application/json; charset=utf-8" }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"users\": [\n      {\n        \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n        \"name\": \"Admin User\",\n        \"email\": \"admin@test.com\",\n        \"role\": \"admin\",\n        \"createdAt\": \"2026-07-20T09:00:00.000Z\"\n      },\n      {\n        \"id\": \"64f1a2b3c4d5e6f7a8b9c0d2\",\n        \"name\": \"Test User One\",\n        \"email\": \"user1@test.com\",\n        \"role\": \"user\",\n        \"createdAt\": \"2026-07-20T09:00:00.000Z\"\n      },\n      {\n        \"id\": \"64f1a2b3c4d5e6f7a8b9c0d3\",\n        \"name\": \"Test User Two\",\n        \"email\": \"user2@test.com\",\n        \"role\": \"user\",\n        \"createdAt\": \"2026-07-20T09:00:00.000Z\"\n      }\n    ]\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"users\": [\n      {\n        \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n        \"name\": \"Admin User\",\n        \"email\": \"admin@example.com\",\n        \"role\": \"admin\",\n        \"createdAt\": \"2026-07-20T09:00:00.000Z\"\n      },\n      {\n        \"id\": \"64f1a2b3c4d5e6f7a8b9c0d2\",\n        \"name\": \"Test User One\",\n        \"email\": \"user1@test.com\",\n        \"role\": \"user\",\n        \"createdAt\": \"2026-07-20T09:00:00.000Z\"\n      },\n      {\n        \"id\": \"64f1a2b3c4d5e6f7a8b9c0d3\",\n        \"name\": \"Test User Two\",\n        \"email\": \"user2@test.com\",\n        \"role\": \"user\",\n        \"createdAt\": \"2026-07-20T09:00:00.000Z\"\n      }\n    ]\n  }\n}"
             },
             {
               "name": "Error - Forbidden (not an admin)",
@@ -228,7 +228,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["users", "64f1a2b3c4d5e6f7a8b9c0d2", "role"]
             },
-            "description": "Promotes or demotes a user by setting their `role`. This is the endpoint to use instead of editing the database by hand — the seeded admin (`admin@test.com`) can promote any other account to `\"admin\"` here.\n\n**What to send:** `role`, either `\"user\"` or `\"admin\"`, as JSON in the body.\n\n**Good to know:**\n- **Admin-only**: `403` for a non-admin token.\n- An admin **cannot change their own role** through this endpoint (`400 Bad Request`) — this prevents an admin from accidentally locking themselves out. Use a *different* admin account (or another admin) to change someone's role, never your own.\n- Sending anything other than `\"user\"`/`\"admin\"` fails validation with `400` (see the saved example).\n- If the `id` doesn't match any user, you get `404`.\n- After promoting a user, they must **log in again** to get a fresh JWT — the role in an already-issued token doesn't change retroactively (the token itself never changes; `protect` re-reads the role from the database on every request, but the login response `token` still reflects the role at the time it was issued)."
+            "description": "Promotes or demotes a user by setting their `role`. This is the endpoint to use instead of editing the database by hand — the seeded admin (`admin@example.com`) can promote any other account to `\"admin\"` here.\n\n**What to send:** `role`, either `\"user\"` or `\"admin\"`, as JSON in the body.\n\n**Good to know:**\n- **Admin-only**: `403` for a non-admin token.\n- An admin **cannot change their own role** through this endpoint (`400 Bad Request`) — this prevents an admin from accidentally locking themselves out. Use a *different* admin account (or another admin) to change someone's role, never your own.\n- Sending anything other than `\"user\"`/`\"admin\"` fails validation with `400` (see the saved example).\n- If the `id` doesn't match any user, you get `404`.\n- After promoting a user, they must **log in again** to get a fresh JWT — the role in an already-issued token doesn't change retroactively (the token itself never changes; `protect` re-reads the role from the database on every request, but the login response `token` still reflects the role at the time it was issued)."
           },
           "response": [
             {
@@ -403,6 +403,8 @@
     }
   ],
   "variable": [
+    { "key": "adminEmail", "value": "", "type": "string" },
+    { "key": "adminPassword", "value": "", "type": "string" },
     { "key": "baseUrl", "value": "http://localhost:5000/api", "type": "string" },
     { "key": "token", "value": "", "type": "string" }
   ]

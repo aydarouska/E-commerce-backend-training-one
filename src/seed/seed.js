@@ -6,10 +6,11 @@ const User = require("../models/User");
 const Product = require("../models/Product");
 const Settings = require("../models/Settings");
 const products = require("./products");
+const getAdminAccount = require("./adminAccount");
 
 // المستخدمين التجريبيين (ادمن + 2 مستخدمين)
 const users = [
-  { name: "Admin User", email: "admin@test.com", password: "Admin123", role: "admin" },
+  getAdminAccount(), // تم تعديلها: بيانات الادمن بقت من ملف .env
   { name: "Test User One", email: "user1@test.com", password: "User1123", role: "user" },
   { name: "Test User Two", email: "user2@test.com", password: "User2123", role: "user" },
 ];
@@ -38,7 +39,7 @@ const seed = async () => {
 
   // نطبع البيانات اللى اتعملت
   console.log("Seed data created:");
-  users.forEach((u) => console.log(`  - ${u.role.padEnd(5)} ${u.email} / ${u.password}`));
+  users.forEach((u) => console.log(`  - ${u.role.padEnd(5)} ${u.email}`));
   const categories = [...new Set(products.map((p) => p.categoryEn))];
   console.log(`\n${products.length} products across ${categories.length} categories: ${categories.join(", ")}`);
 

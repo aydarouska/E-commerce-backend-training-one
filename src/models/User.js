@@ -39,6 +39,8 @@ const userSchema = new mongoose.Schema(
     // و بنعتبرهم متأكدين عشان مانقفلش حساباتهم. التسجيل الجديد بيحطهم false
     emailVerified: { type: Boolean },
     phoneVerified: { type: Boolean },
+    // تم الاضافه: وقت اخر تغيير للباسورد - بنستخدمه فى protect عشان نلغى الـ token القديم
+    passwordChangedAt: { type: Date },
     // تم الاضافه: وقت الموافقه على الشروط و الخصوصيه
     acceptedTermsAt: { type: Date },
     // تم الاضافه: اكواد التأكيد (متشفره) - select: false يعنى عمرها ما بتتبعت للفرونت

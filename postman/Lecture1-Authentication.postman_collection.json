@@ -83,7 +83,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Sarah Connor\",\n  \"email\": \"admin@test.com\",\n  \"password\": \"Passw0rd!\"\n}"
+                  "raw": "{\n  \"name\": \"Sarah Connor\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"Passw0rd!\"\n}"
                 },
                 "url": {
                   "raw": "{{baseUrl}}/auth/register",
@@ -111,7 +111,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"Admin123\"\n}",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
               "options": { "raw": { "language": "json" } }
             },
             "url": {
@@ -150,7 +150,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"Admin123\"\n}"
+                  "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
                 },
                 "url": {
                   "raw": "{{baseUrl}}/auth/login",
@@ -165,7 +165,7 @@
                 { "key": "Content-Type", "value": "application/json; charset=utf-8" }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"user\": {\n      \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@test.com\",\n      \"role\": \"admin\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGYxYTJiM2M0ZDVlNmY3YThiOWMwZDEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDUzMTIyMDAsImV4cCI6MTcwNTkxNzAwMH0.dGhpc19pc19hX2Zha2Vfc2lnbmF0dXJlX2V4YW1wbGU\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"user\": {\n      \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"role\": \"admin\"\n    },\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NGYxYTJiM2M0ZDVlNmY3YThiOWMwZDEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3MDUzMTIyMDAsImV4cCI6MTcwNTkxNzAwMH0.dGhpc19pc19hX2Zha2Vfc2lnbmF0dXJlX2V4YW1wbGU\"\n  }\n}"
             },
             {
               "name": "Error - Wrong credentials",
@@ -176,7 +176,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"wrongPassword123\"\n}"
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"wrongPassword123\"\n}"
                 },
                 "url": {
                   "raw": "{{baseUrl}}/auth/login",
@@ -232,7 +232,7 @@
                 { "key": "Content-Type", "value": "application/json; charset=utf-8" }
               ],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"user\": {\n      \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@test.com\",\n      \"role\": \"admin\",\n      \"createdAt\": \"2024-01-15T10:30:00.000Z\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"user\": {\n      \"id\": \"64f1a2b3c4d5e6f7a8b9c0d1\",\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"role\": \"admin\",\n      \"createdAt\": \"2024-01-15T10:30:00.000Z\"\n    }\n  }\n}"
             },
             {
               "name": "Error - Missing/invalid token",
@@ -326,6 +326,8 @@
     }
   ],
   "variable": [
+    { "key": "adminEmail", "value": "", "type": "string" },
+    { "key": "adminPassword", "value": "", "type": "string" },
     { "key": "baseUrl", "value": "http://localhost:5000/api", "type": "string" },
     { "key": "token", "value": "", "type": "string" }
   ]

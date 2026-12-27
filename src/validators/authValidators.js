@@ -76,4 +76,20 @@ const loginValidator = [
 // تم الاضافه: تعديل رقم الموبايل
 const changePhoneValidator = [phoneRule()];
 
-module.exports = { registerValidator, loginValidator, changePhoneValidator, normalizeEgyptPhone };
+// تم الاضافه: التحقق من بيانات تغيير الباسورد (نفس شروط الباسورد فى التسجيل)
+const changePasswordValidator = [
+  body("currentPassword").isString().notEmpty().withMessage("Password is required"),
+  body("newPassword")
+    .isString()
+    .isLength({ min: 8 })
+    .withMessage("Password must be at least 8 characters long")
+    .matches(/[A-Za-z]/)
+    .withMessage("Password must contain at least one letter")
+    .matches(/\d/)
+    .withMessage("Password must contain at least one number"),
+  body("confirmPassword")
+    .custom((value, { req }) => value === req.body.newPassword)
+    .withMessage("Passwords do not match"),
+];
+
+module.exports = { registerValidator, loginValidator, changePhoneValidator, changePasswordValidator, normalizeEgyptPhone };

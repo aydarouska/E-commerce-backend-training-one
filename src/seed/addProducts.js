@@ -8,6 +8,7 @@ const Settings = require("../models/Settings");
 const products100 = require("./products100");
 // تم الاضافه: 20 منتج جديد بصور محفوظه جوه المشروع (src/seed/images)
 const products20 = require("./products20");
+const getAdminAccount = require("./adminAccount");
 
 // كل المنتجات اللى السكريبت بيضيفها (اللى موجود منها بيتخطاه)
 const allProducts = [...products20, ...products100];
@@ -31,8 +32,10 @@ const addProducts = async () => {
   // لو مفيش ولا ادمن فى قاعده البيانات نعمل حساب ادمن تجريبى (مش بنمسح اى مستخدم)
   const adminExists = await User.exists({ role: "admin" });
   if (!adminExists) {
-    await User.create({ name: "Admin User", email: "admin@test.com", password: "Admin123", role: "admin" });
-    console.log("اتعمل حساب ادمن: admin@test.com / Admin123");
+    // تم تعديلها: بيانات الادمن بقت من ملف .env
+    const admin = getAdminAccount();
+    await User.create(admin);
+    console.log(`اتعمل حساب ادمن: ${admin.email}`);
   }
 
   // نتأكد ان اعدادات المتجر موجوده (لو مش موجوده بتتعمل بالقيم الافتراضيه)

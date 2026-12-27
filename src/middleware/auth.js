@@ -30,6 +30,12 @@ const protect = asyncHandler(async (req, res, next) => {
     throw new AppError("Not authorized, user no longer exists", 401);
   }
 
+  // تم الاضافه: هذا يقوم برفض اى token اتعمل قبل اخر تغيير للباسورد
+  // يعنى مثلا لو حد كان داخل بالباسورد القديم هيخرج تلقائى (iat = وقت عمل الـ token بالثوانى)
+  if (user.passwordChangedAt && decoded.iat < Math.floor(user.passwordChangedAt.getTime() / 1000)) {
+    throw new AppError("Not authorized, token expired", 401);
+  }
+
   req.user = user;
   next();
 });

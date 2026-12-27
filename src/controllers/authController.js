@@ -225,6 +225,39 @@ const changePhone = asyncHandler(async (req, res) => {
   res.status(200).json({ success: true, data: { user: publicUser(user), delivery } });
 });
 
+// ايميل الحساب التجريبى المكتوب فى README - الباسورد بتاعه ثابت عشان كل الزوار بيستخدموه
+const DEMO_EMAIL = "demo@example.com";
+
+// @route   PATCH /api/auth/password   body: { currentPassword, newPassword, confirmPassword }
+// @access  Private
+// تم الاضافه: هى داله لتغيير الباسورد وده بيتم عن طريق التاكد من الباسورد الحالى الاول
+const changePassword = asyncHandler(async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+
+  // هذا يقوم بمنع تغيير باسورد الحساب التجريبى لانه مشترك بين كل الزوار
+  if (req.user.email === DEMO_EMAIL) {
+    throw new AppError("The demo account password can't be changed", 403);
+  }
+
+  // لازم نطلب الباسورد مخصوص لانه select: false فى User.js
+  const user = await User.findById(req.user._id).select("+password");
+  // الرد 400 مش 401 لان المستخدم مسجل دخول فعلا
+  if (!(await user.comparePassword(currentPassword))) {
+    throw new AppError("Current password is incorrect", 400);
+  }
+  if (currentPassword === newPassword) {
+    throw new AppError("The new password must be different from the current one", 400);
+  }
+
+  user.password = newPassword; // بيتشفر تلقائى وده بيتم عن طريق الـ pre-save hook فى User.js
+  user.passwordChangedAt = new Date(); // حفظ وقت التغيير عشان كل الـ tokens القديمه تتلغى
+  await user.save();
+
+  // token جديد عشان المستخدم اللى غير الباسورد يفضل مسجل دخول
+  const token = generateToken(user._id, user.role);
+  res.status(200).json({ success: true, data: { user: publicUser(user), token } });
+});
+
 // @route   POST /api/auth/logout
 // @access  Private
 // JWTs are stateless: the server never stores issued tokens, so it cannot
@@ -241,4 +274,4 @@ const logout = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { register, login, getMe, verifyCode, resendCode, changePhone, logout };
+module.exports = { register, login, getMe, verifyCode, resendCode, changePhone, changePassword, logout };
