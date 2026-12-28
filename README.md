@@ -5,7 +5,7 @@
 The backend of the Egypt Store. It handles accounts, products, the cart, orders, payments and store settings.
 
 - **Live store:** https://shop1-store.vercel.app
-- **Frontend repository:** [E-commerce-frontend-training-one](https://github.com/aydarouska/E-commerce-frontend-training-one)
+- **Frontend repository:** [shop1-frontend](https://github.com/aydarouska/shop1-frontend)
 
 ## Try it with the demo account
 
@@ -15,7 +15,7 @@ The product list is public. The **cart, orders and payments need a logged-in use
 | --- | --- |
 | `demo@example.com` | `demo1234` |
 
-Payments run on Paymob in **test mode**. The [frontend README](https://github.com/aydarouska/E-commerce-frontend-training-one#testing-the-payment) lists the test card and wallet.
+Payments run on Paymob in **test mode**. The [frontend README](https://github.com/aydarouska/shop1-frontend#testing-the-payment) lists the test card and wallet.
 
 > **Note:** everyone who reads this page shares the demo account. Do not enter real personal details and do not send real money. It is a normal customer account, so admin routes answer `403`.
 
@@ -129,7 +129,7 @@ All rights reserved. The code is public for viewing only and may not be used or 
 الباك إند الخاص بمتجر مصر الإلكتروني. مسؤول عن الحسابات والمنتجات والسلة والطلبات والدفع وإعدادات المتجر.
 
 - **الموقع:** https://shop1-store.vercel.app
-- **مستودع الفرونت إند:** [E-commerce-frontend-training-one](https://github.com/aydarouska/E-commerce-frontend-training-one)
+- **مستودع الفرونت إند:** [shop1-frontend](https://github.com/aydarouska/shop1-frontend)
 
 ### جرّب بالحساب التجريبي
 
@@ -139,7 +139,7 @@ All rights reserved. The code is public for viewing only and may not be used or 
 | --- | --- |
 | `demo@example.com` | `demo1234` |
 
-الدفع شغال على Paymob في **وضع التجربة**، وبيانات الكارت والمحفظة التجريبية موجودة في [ريدمي الفرونت إند](https://github.com/aydarouska/E-commerce-frontend-training-one#تجربة-الدفع).
+الدفع شغال على Paymob في **وضع التجربة**، وبيانات الكارت والمحفظة التجريبية موجودة في [ريدمي الفرونت إند](https://github.com/aydarouska/shop1-frontend#تجربة-الدفع).
 
 > **ملحوظة:** الحساب التجريبي مشترك بين كل اللي بيقروا الصفحة دي، فماتكتبش بياناتك الحقيقية وماتحولش فلوس حقيقية. وهو حساب عميل عادي، فروابط الأدمن بترد عليه بـ `403`.
 

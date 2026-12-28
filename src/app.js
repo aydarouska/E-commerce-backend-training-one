@@ -12,7 +12,7 @@ const app = express();
 
 // تم تعديلها: روابط الفرونت اند المسموحلها تكلم السيرفر بتتقرا من CLIENT_URL فى ملف .env
 // ممكن تكتب اكتر من رابط بينهم فاصله
-// و بناخد الـ origin بس (http://localhost:5173) من غير المسار (/E-commerce-training-one)
+// و بناخد الـ origin بس (http://localhost:5173) من غير المسار (/shop1-frontend)
 const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
   .split(",")
   .map((url) => {
