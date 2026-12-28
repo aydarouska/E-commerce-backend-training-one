@@ -4,7 +4,7 @@ const mongoose = require("mongoose");
 // Some ISP/router DNS resolvers answer normal lookups fine but refuse SRV
 // queries (`querySrv ECONNREFUSED`), which is what `mongodb+srv://` URIs
 // need to find the Atlas cluster's hosts. Falling back to public DNS avoids
-// that class of connection failure without requiring each student to change
+// that class of connection failure without requiring each developer to change
 // their OS network settings.
 // تم تعديلها: على Vercel مش محتاجين ده (الـ DNS هناك شغال كويس)
 if (process.env.MONGO_URI?.startsWith("mongodb+srv://") && !process.env.VERCEL) {

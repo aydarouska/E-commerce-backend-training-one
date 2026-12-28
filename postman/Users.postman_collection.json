@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "e4f5a6b7-8c9d-4e0f-b012-3c4d5e6f7a8b",
-    "name": "Lecture 3 - Users",
-    "description": "# E-commerce Training API — Lecture 3: User Management\n\nThis collection covers the **admin-only** user management endpoints: listing users, viewing a single user, promoting/demoting roles, and deleting accounts.\n\n## How to use this collection\n1. Set the `baseUrl` collection variable if your backend isn't running at the default `http://localhost:5000/api` (Collection → Variables tab).\n2. Make sure the backend is running (`npm run dev`) and seeded (`npm run seed`).\n3. Run **Setup → Admin Login (get token)** first. Its Tests tab automatically saves the returned JWT into the `{{token}}` collection variable, which every request below sends as `Authorization: Bearer {{token}}`.\n4. Every request in the **Lecture 3 - Users** folder is admin-only — a non-admin token gets `403 Forbidden` on all of them.\n\n## Response shape\nEvery endpoint in this API replies with one of two shapes:\n\n```jsonc\n// success\n{ \"success\": true, \"data\": { ... } }\n\n// error\n{ \"success\": false, \"message\": \"Human readable message\", \"errors\": [] }\n```\n\n`errors` is populated (an array of `{ field, message }`) when the failure came from input validation; otherwise it's an empty array.\n\n## Note\nThis collection only covers user management. For Register/Login/Me/Logout, import the separate **Lecture 1 - Authentication** collection.",
+    "name": "Shop1 - Users",
+    "description": "# Shop1 API — User Management\n\nThis collection covers the **admin-only** user management endpoints: listing users, viewing a single user, promoting/demoting roles, and deleting accounts.\n\n## How to use this collection\n1. Set the `baseUrl` collection variable if your backend isn't running at the default `http://localhost:5000/api` (Collection → Variables tab).\n2. Make sure the backend is running (`npm run dev`) and seeded (`npm run seed`).\n3. Run **Setup → Admin Login (get token)** first. Its Tests tab automatically saves the returned JWT into the `{{token}}` collection variable, which every request below sends as `Authorization: Bearer {{token}}`.\n4. Every request in the **Shop1 - Users** folder is admin-only — a non-admin token gets `403 Forbidden` on all of them.\n\n## Response shape\nEvery endpoint in this API replies with one of two shapes:\n\n```jsonc\n// success\n{ \"success\": true, \"data\": { ... } }\n\n// error\n{ \"success\": false, \"message\": \"Human readable message\", \"errors\": [] }\n```\n\n`errors` is populated (an array of `{ field, message }`) when the failure came from input validation; otherwise it's an empty array.\n\n## Note\nThis collection only covers user management. For Register/Login/Me/Logout, import the separate **Shop1 - Authentication** collection.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -26,7 +26,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["auth", "login"]
             },
-            "description": "Logs in as the seeded admin account and grabs a JWT you can use for every request in the **Lecture 3 - Users** folder.\n\n**Run this once before touching those requests.** Its Tests tab automatically copies the token from the response into the `{{token}}` collection variable, so every request below sends `Authorization: Bearer {{token}}` for you — nothing to copy/paste.\n\n**Good to know:**\n- The seeded admin is the account in the `adminEmail` / `adminPassword` collection variables (created by `npm run seed` on the backend).\n- A normal (non-admin) account can log in fine here too, but its token will get a `403 Forbidden` on every request in this collection — see those requests' saved error examples."
+            "description": "Logs in as the seeded admin account and grabs a JWT you can use for every request in the **Shop1 - Users** folder.\n\n**Run this once before touching those requests.** Its Tests tab automatically copies the token from the response into the `{{token}}` collection variable, so every request below sends `Authorization: Bearer {{token}}` for you — nothing to copy/paste.\n\n**Good to know:**\n- The seeded admin is the account in the `adminEmail` / `adminPassword` collection variables (created by `npm run seed` on the backend).\n- A normal (non-admin) account can log in fine here too, but its token will get a `403 Forbidden` on every request in this collection — see those requests' saved error examples."
           },
           "event": [
             {
@@ -79,7 +79,7 @@
       ]
     },
     {
-      "name": "Lecture 3 - Users",
+      "name": "Shop1 - Users",
       "item": [
         {
           "name": "Get All Users (Admin)",

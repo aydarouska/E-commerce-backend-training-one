@@ -1,7 +1,7 @@
 {
-  "name": "ecommerce-training-backend",
+  "name": "shop1-backend",
   "version": "1.0.0",
-  "description": "Backend API for the E-commerce React training course",
+  "description": "REST API for the Shop1 e-commerce store",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,8 +14,7 @@
     "express",
     "mongodb",
     "jwt",
-    "ecommerce",
-    "training"
+    "ecommerce"
   ],
   "license": "UNLICENSED",
   "dependencies": {

@@ -1,13 +1,13 @@
 {
   "info": {
     "_postman_id": "b1e2c3d4-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
-    "name": "Lecture 1 - Authentication",
-    "description": "# E-commerce Training API — Lecture 1: Authentication\n\nThis collection covers the 4 endpoints you'll use to build the login/signup flow for the frontend course: **Register**, **Login**, **Me**, and **Logout**.\n\n## How to use this collection\n1. Select the **Lecture 1 - Auth Environment** environment (top-right dropdown in Postman) so `{{baseUrl}}` and `{{token}}` are available.\n2. Make sure the backend is running locally (`npm run dev`) and you've seeded test data (`npm run seed`).\n3. Run **Login** (or **Register**) first. Its \"Tests\" tab contains a small script that automatically copies the JWT from the response into the `token` collection variable — you do NOT need to copy/paste it manually.\n4. Once `token` is set, **Me** and **Logout** will automatically send it as `Authorization: Bearer {{token}}`.\n\n## Response shape\nEvery endpoint in this API replies with one of two shapes:\n\n```jsonc\n// success\n{ \"success\": true, \"data\": { ... } }\n\n// error\n{ \"success\": false, \"message\": \"Human readable message\", \"errors\": [] }\n```\n\n`errors` is populated (an array of `{ field, message }`) when the failure came from input validation; otherwise it's an empty array.",
+    "name": "Shop1 - Authentication",
+    "description": "# Shop1 API — Authentication\n\nThis collection covers the 4 endpoints you'll use to build the login/signup flow for the frontend: **Register**, **Login**, **Me**, and **Logout**.\n\n## How to use this collection\n1. Select the **Shop1 - Local Environment** environment (top-right dropdown in Postman) so `{{baseUrl}}` and `{{token}}` are available.\n2. Make sure the backend is running locally (`npm run dev`) and you've seeded test data (`npm run seed`).\n3. Run **Login** (or **Register**) first. Its \"Tests\" tab contains a small script that automatically copies the JWT from the response into the `token` collection variable — you do NOT need to copy/paste it manually.\n4. Once `token` is set, **Me** and **Logout** will automatically send it as `Authorization: Bearer {{token}}`.\n\n## Response shape\nEvery endpoint in this API replies with one of two shapes:\n\n```jsonc\n// success\n{ \"success\": true, \"data\": { ... } }\n\n// error\n{ \"success\": false, \"message\": \"Human readable message\", \"errors\": [] }\n```\n\n`errors` is populated (an array of `{ field, message }`) when the failure came from input validation; otherwise it's an empty array.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Lecture 1 - Authentication",
+      "name": "Shop1 - Authentication",
       "item": [
         {
           "name": "Register",
