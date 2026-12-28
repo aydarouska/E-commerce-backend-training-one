@@ -116,6 +116,10 @@ postman/             # Postman collections
 
 Import the files from the `postman/` folder, then run **Login** first. It saves the token for the other requests.
 
+## License
+
+All rights reserved. The code is public for viewing only and may not be used or copied without permission. See [LICENSE](LICENSE).
+
 ---
 
 <div dir="rtl">
@@ -198,5 +202,9 @@ Import the files from the `postman/` folder, then run **Login** first. It saves 
 ### Postman
 
 استورد الملفات من فولدر `postman/`، وشغّل **Login** الأول عشان يحفظ التوكن لباقي الطلبات.
+
+### الرخصة
+
+جميع الحقوق محفوظة. الكود معروض للاطلاع فقط، وممنوع نسخه أو استخدامه من غير إذن. التفاصيل في ملف [LICENSE](LICENSE).
 
 </div>
